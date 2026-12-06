@@ -2,7 +2,9 @@
 
 English | [日本語](README.ja.md)
 
-A Claude skill that lets Claude create images with OpenAI's GPT Image. The default model is GPT Image 2.5 (`gpt-image-2.5-sunburst`). Use `--model` to pick the faster `gpt-image-2.5-flare` or another model. GPT Image 2.6 is not the default for now, because it can add a haze to images even with `complexity` set to `low`. To use it, pass `--model gpt-image-2.6-sunburst`.
+Create, edit, and finish images with GPT Image in [ChatGPT desktop (Codex mode)](#use-in-chatgpt-desktop-codex-mode) or Claude.
+
+The Claude skill uses GPT Image 2.5 (`gpt-image-2.5-sunburst`) by default. Use `--model` to pick the faster `gpt-image-2.5-flare` or another model. GPT Image 2.6 is not the default for now, because it can add a haze to images even with `complexity` set to `low`. To use it, pass `--model gpt-image-2.6-sunburst`.
 
 - Makes drafts at `medium` quality by default
 - Generates from your own images, such as a character sheet or a pose reference (`edit`, up to 16 images)
@@ -14,15 +16,36 @@ Want a character in a specific pose? Use it together with [Pose Doll](https://gi
 ## Contents
 
 ```
+.agents/skills/gpt-image/
+└── SKILL.md              # instructions for Codex
 gpt-image/
 ├── SKILL.md              # instructions for Claude
 ├── scripts/gpt_image.py  # generate / edit / release
 └── .env.example
 ```
 
-## Install
+## Use in ChatGPT desktop (Codex mode)
 
-First, get the files:
+The [Codex skill](.agents/skills/gpt-image/SKILL.md) uses built-in image generation within your Codex usage allowance. Sign in with a ChatGPT account that has access to Codex image generation. No API key is required. [Image generation in Codex](https://learn.chatgpt.com/docs/image-generation)
+
+1. Clone this repository.
+
+   ```bash
+   git clone https://github.com/Sinme52/gpt-image.git
+   ```
+
+2. Sign in with your ChatGPT account in the desktop app. Open the cloned `gpt-image` folder in Codex mode and start a new chat in that folder. Codex discovers the skill under `.agents/skills/`.
+3. Select `gpt-image` from the skill picker or try this prompt.
+
+   ```text
+   $gpt-image Make one draft illustration of a café on a rainy night.
+   ```
+
+Attach an image for a reference-based generation or edit, and explain how to use it. To finish a draft, select or attach the image and ask Codex to polish it while preserving the composition and text. Draft and finish are workflow stages. The Claude skill's `medium` and `xhigh` API settings are unavailable in Codex's built-in tool.
+
+## Install in Claude
+
+Clone this repository and enter the project folder.
 
 ```bash
 git clone https://github.com/Sinme52/gpt-image.git
@@ -45,7 +68,7 @@ cd gpt-image
 cp -r gpt-image ~/.claude/skills/
 ```
 
-## API key
+## Claude API key
 
 The skill looks for the key in this order:
 
@@ -62,7 +85,7 @@ In the cloud environment settings:
 - **Environment variables**: `OPENAI_IMAGE_API_KEY=sk-...`
 - **Network access**: choose Custom and add `api.openai.com` to Allowed domains (it is not in the default Trusted list)
 
-## Usage
+## Use in Claude
 
 Just ask Claude.
 
@@ -105,11 +128,11 @@ python3 tools/check_zip.py --build
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the tests and `python3 tools/check_zip.py` on every push to `main` and every pull request. The zip check fails when the zip is outdated, is missing a file, or contains a `.env` or a key-like string.
 
-## Moving from the old skill
+## Moving from the old Claude skill
 
 The skill was renamed from `gpt-image-2-5`. After you install the new `gpt-image`, delete the old `gpt-image-2-5` (if both are installed, which one runs is not defined).
 
-## Notes
+## Claude API costs
 
 - API usage is billed to your OpenAI account. `xhigh` takes much more time and costs much more than `medium`.
 - We recommend creating a key just for this skill, limiting it to image generation, and setting a budget limit.
